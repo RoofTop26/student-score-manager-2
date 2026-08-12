@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 
 @RestController
 public class StudentController {
@@ -82,6 +85,67 @@ public class StudentController {
         if (student == null) {
             return ResponseEntity.notFound().build();
         }
+
+        return ResponseEntity.ok(student);
+    }
+
+    @PutMapping("/students/{studentId}")
+    public ResponseEntity<Student> updateStudent(
+            @PathVariable int studentId,
+            @RequestBody Student updatedStudent) {
+
+        Student student = studentMap.get(studentId);
+
+        if (student == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        student.setScores(updatedStudent.getScores());
+
+        studentMap.put(studentId, student);
+
+        return ResponseEntity.ok(student);
+    }
+
+    @DeleteMapping("/students/{studentId}")
+    public ResponseEntity<Void> deleteStudent(@PathVariable int studentId) {
+
+        Student student = studentMap.get(studentId);
+
+        if (student == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        studentMap.remove(studentId);
+
+        students.remove(student);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/students/{studentId}")
+    public ResponseEntity<Student> patchStudent(
+            @PathVariable int studentId,
+            @RequestBody Student updatedStudent) {
+
+        Student student = studentMap.get(studentId);
+
+        if (student == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        if (updatedStudent.getScores() != null) {
+            student.setScores(updatedStudent.getScores());
+        }
+
+        for (int i = 0; i < students.size(); i++) {
+            if (students.get(i).getStudentId() == studentId) {
+                students.set(i, student);
+                break;
+            }
+        }
+
+        studentMap.put(studentId, student);
 
         return ResponseEntity.ok(student);
     }
