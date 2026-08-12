@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
 
 @RestController
 public class StudentController {
@@ -22,28 +23,28 @@ public class StudentController {
         Student s1 = new ScholarshipStudent(
                 "Nguyen Kim Hieu",
                 123456,
-                new double[]{8.25, 10, 9.5, 8, 7.5},
+                new double[] { 8.25, 10, 9.5, 8, 7.5 },
                 5000000);
 
         Student s2 = new Student(
                 "Tran Binh An",
                 123457,
-                new double[]{7, 8, 9, 6, 8});
+                new double[] { 7, 8, 9, 6, 8 });
 
         Student s3 = new Student(
                 "Pham Le Thao Nguyen",
                 123458,
-                new double[]{5, 6, 7, 8, 5});
+                new double[] { 5, 6, 7, 8, 5 });
 
         Student s4 = new Student(
                 "Nguyen Trong Hoang",
                 123459,
-                new double[]{4, 5, 6, 4, 5});
+                new double[] { 4, 5, 6, 4, 5 });
 
         Student s5 = new ScholarshipStudent(
                 "Nguyen Tien Dung",
                 123460,
-                new double[]{9, 9, 10, 8, 9},
+                new double[] { 9, 9, 10, 8, 9 },
                 7000000);
 
         students.add(s1);
@@ -60,23 +61,28 @@ public class StudentController {
     }
 
     @PostMapping("/students")
-    public Student addStudent(@RequestBody Student student) {
+    public ResponseEntity<Student> addStudent(@RequestBody Student student) {
 
         students.add(student);
         studentMap.put(student.getStudentId(), student);
 
-        return student;
+        return ResponseEntity.status(201).body(student);
     }
 
     @GetMapping("/students")
-    public List<Student> getStudents() {
-        return students;
+    public ResponseEntity<List<Student>> getStudents() {
+        return ResponseEntity.ok(students);
     }
 
     @GetMapping("/students/{studentId}")
-    public Student getStudentById(@PathVariable int studentId) {
+    public ResponseEntity<Student> getStudentById(@PathVariable int studentId) {
 
-        return studentMap.get(studentId);
+        Student student = studentMap.get(studentId);
 
+        if (student == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(student);
     }
 }
