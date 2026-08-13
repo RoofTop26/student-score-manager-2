@@ -4,13 +4,19 @@
  */
 package com.mycompany.student_score_manager.model;
 
+import jakarta.persistence.Entity;
+
 /**
  *
  * @author DELL
  */
+@Entity
 public class ScholarshipStudent extends Student implements CoHocBong {
 
     private double mucHocBong;
+
+    public ScholarshipStudent() {
+    }
 
     public ScholarshipStudent(String name, int studentId,
             double[] scores, double mucHocBong) {
