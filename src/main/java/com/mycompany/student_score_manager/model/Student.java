@@ -5,14 +5,23 @@
 package com.mycompany.student_score_manager.model;
 
 import java.util.Arrays;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
 
 /**
  *
  * @author DELL
  */
+@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "student_type")
 public class Student {
 
     private String name;
+    @Id
     private int studentId;
     private double[] scores;
 
